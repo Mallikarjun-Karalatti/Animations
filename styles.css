@@ -1,0 +1,85 @@
+/* CSS variables*/
+:root {
+    --bg-color : red;
+}
+
+.heading {
+    color : darkblue;
+    font-size: 15px;
+    /* transition: color 0.5s, fontsize 1s; */
+    /* or */
+    /* transition: all 0.5s; */
+    transition-property: all;
+    transition-duration: 0.5s;
+    transition-delay: 0.2s;
+    transition-timing-function: ease-in;
+    /* short-hand -> transition: proerty/ies duration timing-function delay;
+    transition: all 0.5s ease-in 0.2s; */
+    /* Prefixes for diff borwsers so they don't crash*/
+    -webkit-transition: all 0.5s ease-in 0.2s;
+    -ms-transition: all 0.5s ease-in 0.2s;
+    -moz-transition: all 0.5s ease-in 0.2s;
+    -o-transition: all 0.5s ease-in 0.2s;
+}
+
+.heading:hover {
+    color: red;
+    font-size: 20px;
+    letter-spacing: 10px;
+}
+
+.box {
+    width: 50px;
+    height: 50px;
+    background: red;
+    border: 1px solid black;
+    animation-name: grow;
+    animation-duration: 2s;
+    animation-delay: 1s;
+    animation-iteration-count: 4;
+    /* animation-timing-function: ease-in; */
+    /* Custon Timing Function using cubic-bezier function 
+       reference : www.cubic-bezier.com
+    */
+    animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation-direction: alternate-reverse;
+    animation-fill-mode: both; /* what properites will be filled in after
+    animation is completed, depends on what state the animation ends*/
+    /*
+    Short-hand:display:
+    animation : name duration timing-fun delay count direction fill-mode ;
+    */
+}
+
+.box-2{
+    width: 50px;
+    height: 50px;
+    background: red;
+    border: 1px solid black;
+    position: fixed;
+    top : 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-name: transform;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+}
+
+@keyframes grow {
+    /* from {width: 75px; height: 50px; background: red;}
+    to { width: 100px; height: 5opx; background: brown;} */
+
+    0% {width: 50px; height: 50px; background: var(--bg-color);}
+    50% {width: 100px; height: 50px; background: blue;}
+    100% {width: 100px; height: 100px; background: green;}
+}
+
+@keyframes transform {
+    /* 100% {transform: scaleX(2) scaleY(0.5);} */
+    25% {transform: rotate(-90deg);}
+    50% {transform: translate(50%,25%);}
+    75% {transform: skew(30deg);}
+    100% {transform: scale(2,0.5)}
+
+    /*100%{transform: scale(0.5) translate(50px,0) rotate(45deg);}*/
+}
